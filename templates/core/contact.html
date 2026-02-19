@@ -1,82 +1,111 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Contact - Zay Shop{% endblock %}
+{% block title %}Contact Us - Zey Shop{% endblock %}
 
 {% block content %}
-    <div class="container py-5">
-        <div class="row">
-            <div class="col-lg-6 mb-5">
-                <div class="card border-0 shadow-lg">
-                    <div class="card-body p-5">
-                        <h1 class="h1">Contact Us</h1>
-                        <p class="lead">Have questions? We'd love to hear from you.</p>
-                        
-                        {% if messages %}
-                        {% for message in messages %}
-                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
-                            {{ message }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="h1">Contact Us</h1>
+            <p class="lead">Have questions? We'd love to hear from you.</p>
+        </div>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card border-0 shadow">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="mb-4">Send us a Message</h2>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Your Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+                            </div>
                         </div>
-                        {% endfor %}
-                        {% endif %}
-                        
-                        <form method="post">
-                            {% csrf_token %}
-                            <div class="row">
-                                <div class="col-md-6 mb-3">
-                                    <label for="name" class="form-label">Name</label>
-                                    <input type="text" class="form-control" id="name" name="name" required>
-                                </div>
-                                <div class="col-md-6 mb-3">
-                                    <label for="email" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email" name="email" required>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label for="subject" class="form-label">Subject</label>
-                                <input type="text" class="form-control" id="subject" name="subject" required>
-                            </div>
-                            <div class="mb-3">
-                                <label for="message" class="form-label">Message</label>
-                                <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-success">Send Message</button>
-                        </form>
-                    </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="How can we help?" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg">Send Message</button>
+                    </form>
                 </div>
             </div>
-            <div class="col-lg-6">
-                <div class="card border-0 shadow-lg mb-4">
-                    <div class="card-body p-5">
-                        <h2 class="h2">Get in Touch</h2>
-                        <ul class="list-unstyled">
-                            <li class="mb-3">
-                                <i class="fas fa-map-marker-alt text-success me-2"></i>
-                                123 Consectetur at ligula 10660
-                            </li>
-                            <li class="mb-3">
-                                <i class="fas fa-phone text-success me-2"></i>
+        </div>
+        <div class="col-lg-6">
+            <div class="card border-0 shadow mb-4">
+                <div class="card-body p-4">
+                    <h2 class="mb-4">Get in Touch</h2>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-map-marker-alt fa-lg text-success"></i>
+                            </div>
+                            <div>
+                                <strong>Address</strong><br>
+                                123 Store Street, City 10660
+                            </div>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-phone fa-lg text-success"></i>
+                            </div>
+                            <div>
+                                <strong>Phone</strong><br>
                                 <a href="tel:010-020-0340" class="text-decoration-none text-dark">010-020-0340</a>
-                            </li>
-                            <li class="mb-3">
-                                <i class="fas fa-envelope text-success me-2"></i>
-                                <a href="mailto:info@company.com" class="text-decoration-none text-dark">info@company.com</a>
-                            </li>
-                        </ul>
-                    </div>
+                            </div>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-envelope fa-lg text-success"></i>
+                            </div>
+                            <div>
+                                <strong>Email</strong><br>
+                                <a href="mailto:info@zeyshop.com" class="text-decoration-none text-dark">info@zeyshop.com</a>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                <div class="card border-0 shadow-lg">
-                    <div class="card-body p-5">
-                        <h2 class="h2">Business Hours</h2>
-                        <ul class="list-unstyled">
-                            <li class="mb-2">Monday - Friday: 9:00 AM - 6:00 PM</li>
-                            <li class="mb-2">Saturday: 10:00 AM - 4:00 PM</li>
-                            <li>Sunday: Closed</li>
-                        </ul>
-                    </div>
+            </div>
+            <div class="card border-0 shadow">
+                <div class="card-body p-4">
+                    <h2 class="mb-4">Business Hours</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="d-flex justify-content-between py-2 border-bottom">
+                            <span>Monday - Friday</span>
+                            <strong>9:00 AM - 6:00 PM</strong>
+                        </li>
+                        <li class="d-flex justify-content-between py-2 border-bottom">
+                            <span>Saturday</span>
+                            <strong>10:00 AM - 4:00 PM</strong>
+                        </li>
+                        <li class="d-flex justify-content-between py-2">
+                            <span>Sunday</span>
+                            <strong>Closed</strong>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
     </div>
+</div>
 {% endblock %}

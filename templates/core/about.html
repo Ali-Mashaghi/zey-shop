@@ -1,51 +1,145 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}About - Zay Shop{% endblock %}
+{% block title %}About Us - Zey Shop{% endblock %}
 
 {% block content %}
-    <div class="container py-5">
-        <div class="row align-items-center">
+<section class="container py-5">
+    <div class="row align-items-center py-5">
+        <div class="col-lg-6">
+            <h1 class="h1">About Us</h1>
+            <p class="lead mb-4">
+                Welcome to Zey Shop - Your trusted destination for quality products at competitive prices.
+            </p>
+            <p>
+                We are dedicated to providing an exceptional online shopping experience with a curated selection of products 
+                across various categories. Our commitment to quality, customer satisfaction, and fast delivery sets us apart.
+            </p>
+            <p>
+                Whether you're looking for the latest fashion trends, sports equipment, or everyday essentials, 
+                we've got you covered with our carefully curated collection.
+            </p>
+        </div>
             <div class="col-lg-6">
-                <h1 class="h1">About Us</h1>
-                <p>
-                    Zay Shop is an eCommerce website template designed with Bootstrap 5. 
-                    Our mission is to provide a clean, modern, and responsive shopping experience.
-                </p>
-            </div>
-            <div class="col-lg-6">
-                <img src="{% static 'img/about-hero.jpg' %}" alt="About Us" class="img-fluid">
+                <img src="{% static 'img/feature_prod_01.jpg' %}" alt="About Zey Shop" class="img-fluid rounded shadow">
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col-lg-6 m-auto">
+                <h2 class="h1">Why Choose Us</h2>
+                <p>We're committed to providing the best shopping experience</p>
             </div>
         </div>
-        
-        <div class="row py-5">
+        <div class="row g-4">
             <div class="col-lg-4">
-                <div class="card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-shipping-fast fa-3x text-success"></i>
+                        </div>
                         <h3>Fast Shipping</h3>
-                        <p>We deliver products quickly and safely to your doorstep.</p>
+                        <p class="mb-0">We deliver products quickly and safely to your doorstep. Free shipping on orders over $50.</p>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-undo fa-3x text-success mb-3"></i>
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-undo fa-3x text-success"></i>
+                        </div>
                         <h3>Easy Returns</h3>
-                        <p>Not satisfied? Return any product within 30 days.</p>
+                        <p class="mb-0">Not satisfied? Return any product within 30 days for a full refund. No questions asked.</p>
                     </div>
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-lock fa-3x text-success mb-3"></i>
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-lock fa-3x text-success"></i>
+                        </div>
                         <h3>Secure Payments</h3>
-                        <p>Your payments are secure with our encrypted system.</p>
+                        <p class="mb-0">Your payments are secure with our encrypted payment system. We protect your data.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</section>
+
+<section class="container py-5">
+    <div class="row text-center mb-4">
+        <div class="col-lg-6 m-auto">
+            <h2 class="h1">Our Values</h2>
+            <p>What drives us forward</p>
+        </div>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <div class="bg-success text-white rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-heart fa-lg"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h4>Customer First</h4>
+                    <p class="mb-0">Every decision we make is guided by what's best for our customers.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <div class="bg-success text-white rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-gem fa-lg"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h4>Quality Assurance</h4>
+                    <p class="mb-0">We carefully select every product to ensure the highest quality standards.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <div class="bg-success text-white rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-headset fa-lg"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h4>24/7 Support</h4>
+                    <p class="mb-0">Our support team is available around the clock to assist you.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="d-flex">
+                <div class="flex-shrink-0">
+                    <div class="bg-success text-white rounded-circle p-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-leaf fa-lg"></i>
+                    </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                    <h4>Sustainability</h4>
+                    <p class="mb-0">We're committed to reducing our environmental footprint.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-success text-white py-5">
+    <div class="container text-center">
+        <h2 class="mb-3">Ready to Shop?</h2>
+        <p class="mb-4">Browse our collection and find exactly what you're looking for.</p>
+        <a href="{% url 'products:product_list' %}" class="btn btn-light btn-lg">Shop Now</a>
+    </div>
+</section>
 {% endblock %}
