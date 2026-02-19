@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - Zay Shop{% endblock %}
+
+{% block content %}
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="h1">About Us</h1>
+                <p>
+                    Zay Shop is an eCommerce website template designed with Bootstrap 5. 
+                    Our mission is to provide a clean, modern, and responsive shopping experience.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <img src="{% static 'img/about-hero.jpg' %}" alt="About Us" class="img-fluid">
+            </div>
+        </div>
+        
+        <div class="row py-5">
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+                        <h3>Fast Shipping</h3>
+                        <p>We deliver products quickly and safely to your doorstep.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-undo fa-3x text-success mb-3"></i>
+                        <h3>Easy Returns</h3>
+                        <p>Not satisfied? Return any product within 30 days.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-lock fa-3x text-success mb-3"></i>
+                        <h3>Secure Payments</h3>
+                        <p>Your payments are secure with our encrypted system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
