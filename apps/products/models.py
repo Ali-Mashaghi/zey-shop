@@ -1,9 +1,23 @@
+"""
+Product models for the Zey Shop e-commerce application.
+
+This module defines all data models for products, categories, reviews,
+and orders in the e-commerce platform.
+"""
+
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
 
 
 class Category(models.Model):
+    """
+    Product category model.
+    
+    Represents a product category with name, slug, and optional description.
+    Used for organizing products into logical groups.
+    """
+    
     name = models.CharField(max_length=200, db_index=True)
     slug = models.SlugField(max_length=200, unique=True)
     description = models.TextField(blank=True)
@@ -20,10 +34,29 @@ class Category(models.Model):
         return self.name
 
     def get_absolute_url(self):
+        """Generate URL for product list filtered by this category."""
         return reverse('products:product_list_by_category', args=[self.slug])
 
 
 class Product(models.Model):
+    """
+    Main product model.
+    
+    Represents a sellable product with pricing, inventory, and categorization.
+    Supports multiple images and customer reviews.
+    
+    Indexes:
+        - (id, slug): Composite index for detail view lookups
+        - name: Single index for search operations
+        - -created_at: Index for sorting by newest first
+    
+    Relationships:
+        - Category (FK): One-to-Many with products
+        - ProductImage (M2M): Multiple images per product
+        - Review (Reverse FK): Multiple reviews per product
+        - OrderItem (Reverse FK): Multiple order items per product
+    """
+    
     GENDER_CHOICES = [
         ('men', "Men's"),
         ('women', "Women's"),
@@ -58,15 +91,18 @@ class Product(models.Model):
         return self.name
 
     def get_absolute_url(self):
+        """Generate URL for product detail page."""
         return reverse('products:product_detail', args=[self.id, self.slug])
 
     def save(self, *args, **kwargs):
+        """Auto-generate slug from name if not provided."""
         if not self.slug:
             self.slug = slugify(self.name)
         super().save(*args, **kwargs)
 
     @property
     def average_rating(self):
+        """Calculate average rating from all reviews. Returns 0 if no reviews."""
         reviews = self.reviews.all()
         if reviews:
             return sum(review.rating for review in reviews) / len(reviews)
@@ -74,10 +110,13 @@ class Product(models.Model):
 
     @property
     def review_count(self):
+        """Return total number of reviews for this product."""
         return self.reviews.count()
 
 
 class ProductImage(models.Model):
+    """Additional product images for galleries."""
+    
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='product_images')
     image = models.ImageField(upload_to='products/')
     alt_text = models.CharField(max_length=200, blank=True)
@@ -92,6 +131,13 @@ class ProductImage(models.Model):
 
 
 class Review(models.Model):
+    """
+    Product review model.
+    
+    Allows authenticated users to submit ratings (1-5) and comments.
+    One review per user per product (enforced by update_or_create in view).
+    """
+    
     product = models.ForeignKey(Product, related_name='reviews', on_delete=models.CASCADE)
     user = models.ForeignKey('users.User', related_name='reviews', on_delete=models.CASCADE)
     rating = models.PositiveIntegerField(choices=[(i, i) for i in range(1, 6)])
@@ -109,6 +155,16 @@ class Review(models.Model):
 
 
 class Order(models.Model):
+    """
+    Customer order model.
+    
+    Represents a completed or pending order with customer shipping
+    information and order status.
+    
+    Status Flow: pending -> processing -> shipped -> delivered
+    (can be cancelled at any point)
+    """
+    
     STATUS_CHOICES = [
         ('pending', 'Pending'),
         ('processing', 'Processing'),
@@ -142,6 +198,13 @@ class Order(models.Model):
 
 
 class OrderItem(models.Model):
+    """
+    Individual item within an order.
+    
+    Links a product to an order with specific quantity and price.
+    Price is captured at time of purchase for historical accuracy.
+    """
+    
     order = models.ForeignKey(Order, related_name='items', on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     price = models.DecimalField(max_digits=10, decimal_places=2)
@@ -156,4 +219,5 @@ class OrderItem(models.Model):
 
     @property
     def total(self):
+        """Calculate total price for this order item."""
         return self.price * self.quantity
